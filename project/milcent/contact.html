@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — MIL & CENT</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header" id="header">
+  <nav class="nav">
+    <a href="index.html" class="brand">
+      <span class="brand-mark">Mil<span class="amp">&amp;</span>Cent</span>
+      <span class="brand-sub">Atelier · 2013</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Atelier</a></li>
+      <li><a href="about.html">Présentation</a></li>
+      <li class="has-drop">
+        <a href="#" class="drop-trigger">Sur-mesure</a>
+        <div class="dropdown">
+          <a href="mariage.html">Mariage</a>
+          <a href="soiree.html">Soirée</a>
+          <a href="robe.html">Robes</a>
+          <a href="haut.html">Hauts</a>
+          <a href="jupe.html">Jupes</a>
+        </div>
+      </li>
+      <li><a href="cours.html">Cours de couture</a></li>
+      <li><a href="tarifs.html">Tarifs</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="tel:+33651354696" class="link-arrow" style="font-size: 0.7rem; padding-bottom: 0.2rem;">06 51 35 46 96</a>
+    </div>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu"><span></span><span></span></button>
+  </nav>
+</header>
+
+<section class="page-hero">
+  <div class="page-hero-text">
+    <div class="crumbs"><a href="index.html">Atelier</a> &nbsp;/&nbsp; Contact</div>
+    <h1 data-reveal>
+      Venez à<br>l'<em>atelier</em>.
+    </h1>
+    <p data-reveal data-delay="1" style="margin-top: 2rem;">
+      Le premier rendez-vous est gratuit et sans engagement.
+      On parle de votre projet, on regarde des matières, on dessine.
+      Je vous réponds sous 48h.
+    </p>
+  </div>
+  <div class="page-hero-meta">
+    <span class="ref">Chuisnes · 28</span>
+    <span class="ref">Sur RDV uniquement</span>
+    <span class="ref">Réponse · 48h</span>
+  </div>
+</section>
+
+<!-- Contact grid -->
+<section class="section contact-section">
+  <div class="contact-grid">
+
+    <div class="contact-info">
+
+      <div class="info-card" data-reveal>
+        <span class="mono">01</span>
+        <h3>L'atelier</h3>
+        <address>
+          13 rue des Perruches<br>
+          28190 Chuisnes<br>
+          France
+        </address>
+        <a href="https://maps.google.com/?q=13+rue+des+Perruches+Chuisnes" target="_blank" rel="noopener" class="link-arrow">Itinéraire <span>→</span></a>
+      </div>
+
+      <div class="info-card" data-reveal data-delay="1">
+        <span class="mono">02</span>
+        <h3>Téléphone</h3>
+        <p class="info-big"><a href="tel:+33651354696">+33 6 51 35 46 96</a></p>
+        <span class="info-meta mono">Du lundi au samedi · 9h–19h</span>
+      </div>
+
+      <div class="info-card" data-reveal data-delay="2">
+        <span class="mono">03</span>
+        <h3>Email</h3>
+        <p class="info-big"><a href="mailto:miletcent@hotmail.fr">miletcent@hotmail.fr</a></p>
+        <span class="info-meta mono">Réponse sous 48h</span>
+      </div>
+
+      <div class="info-card" data-reveal data-delay="3">
+        <span class="mono">04</span>
+        <h3>Sur les réseaux</h3>
+        <div class="socials">
+          <a href="https://www.facebook.com/miletcent/" target="_blank" rel="noopener">
+            <span class="mono">↳</span> Facebook
+          </a>
+          <a href="#" target="_blank" rel="noopener">
+            <span class="mono">↳</span> Instagram
+          </a>
+          <a href="#" target="_blank" rel="noopener">
+            <span class="mono">↳</span> Pinterest
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <form class="contact-form" id="contactForm" data-reveal data-delay="1" action="https://formspree.io/f/mwvaagrz" method="POST">
+      <header class="form-header">
+        <span class="eyebrow">Formulaire</span>
+        <h2>Parlez-moi de<br>votre <em>projet</em>.</h2>
+      </header>
+
+      <div class="form-message" id="formMessage"></div>
+
+      <div class="form-grid">
+        <label class="field field-full">
+          <span class="field-label mono">01 · Vous êtes</span>
+          <input type="text" name="nom" required placeholder="Prénom & Nom">
+        </label>
+
+        <label class="field">
+          <span class="field-label mono">02 · Téléphone</span>
+          <input type="tel" name="telephone" required placeholder="06 ..">
+        </label>
+
+        <label class="field">
+          <span class="field-label mono">03 · Email</span>
+          <input type="email" name="email" required placeholder="vous@email.fr">
+        </label>
+
+        <label class="field field-full">
+          <span class="field-label mono">04 · Type de projet</span>
+          <select name="projet" required>
+            <option value="">— Choisir —</option>
+            <option value="mariage">Robe de mariée</option>
+            <option value="soiree">Tenue de soirée</option>
+            <option value="quotidien">Pièce du quotidien (robe, haut, jupe)</option>
+            <option value="cours">Cours de couture</option>
+            <option value="retouches">Retouches / ajustements</option>
+            <option value="autre">Autre</option>
+          </select>
+        </label>
+
+        <label class="field field-full">
+          <span class="field-label mono">05 · Date souhaitée <small style="opacity:0.6">(facultatif)</small></span>
+          <input type="text" name="date" placeholder="Ex : Juin 2026 / Été 2026 / Pas de date précise">
+        </label>
+
+        <label class="field field-full">
+          <span class="field-label mono">06 · Votre message</span>
+          <textarea name="message" required placeholder="Décrivez votre projet, votre envie, votre budget approximatif si vous en avez une idée..."></textarea>
+        </label>
+      </div>
+
+      <div class="form-foot">
+        <p class="mono form-note">
+          ↳ Tous les champs marqués sont nécessaires. Je vous réponds sous 48h.
+        </p>
+        <button type="submit" class="btn submit-btn">
+          Envoyer le message <span class="btn-arrow">→</span>
+        </button>
+      </div>
+    </form>
+
+  </div>
+</section>
+
+<!-- Map placeholder -->
+<section class="section map-sec">
+  <div class="ph map-ph">
+    <span class="ph-tag">Atelier · Chuisnes 28</span>
+    <div class="ph-label">
+      Carte / vue d'atelier<br>
+      <small>13 rue des Perruches · 28190 Chuisnes</small>
+    </div>
+  </div>
+</section>
+
+<!-- Final note -->
+<section class="section section-dark final-note">
+  <div class="final-grid" data-reveal>
+    <div>
+      <span class="eyebrow" style="color: var(--sand);">Note</span>
+      <h2 style="margin-top: 1.5rem; font-size: clamp(2.4rem, 4.5vw, 3.6rem);">
+        L'atelier ne reçoit<br>que sur <em>rendez-vous</em>.
+      </h2>
+    </div>
+    <p style="color: rgba(244,237,228,0.78); max-width: 44ch; font-size: 1.05rem; line-height: 1.8;">
+      Pour vous garantir un accueil chaleureux et tout le temps nécessaire,
+      l'atelier reçoit uniquement sur rendez-vous. Appelez ou écrivez —
+      on trouve toujours un créneau.
+    </p>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="brand-mark">Mil<span class="amp">&amp;</span>Cent</span>
+      <p>Atelier de couture sur-mesure et cours de couture à Chuisnes (28). Fondé par Edline Milcent en 2013.</p>
+    </div>
+    <div><h4>Atelier</h4><ul><li><a href="about.html">Présentation</a></li><li><a href="cours.html">Cours de couture</a></li><li><a href="tarifs.html">Tarifs</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    <div><h4>Sur-mesure</h4><ul><li><a href="mariage.html">Mariage</a></li><li><a href="soiree.html">Soirée</a></li><li><a href="robe.html">Robes</a></li><li><a href="haut.html">Hauts</a></li><li><a href="jupe.html">Jupes</a></li></ul></div>
+    <div><h4>Contact</h4><address>13 rue des Perruches<br>28190 Chuisnes<br><br>+33 6 51 35 46 96<br>miletcent@hotmail.fr</address></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 Mil & Cent · Tous droits réservés</span><span>Atelier · Chuisnes · 28</span></div>
+</footer>
+
+<style>
+.contact-section { padding-top: 2rem; }
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 5rem;
+  align-items: start;
+}
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-top: 1px solid var(--line);
+}
+.info-card {
+  padding: 2rem 0;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  transition: padding 0.3s;
+}
+.info-card:hover { padding-left: 1rem; background: rgba(168, 147, 118, 0.04); }
+.info-card .mono {
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--walnut);
+}
+.info-card h3 { font-size: 1.4rem; line-height: 1.1; margin-bottom: 0.5rem; }
+.info-card address {
+  font-style: normal;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+.info-card p { font-size: 1rem; line-height: 1.6; color: var(--ink-soft); }
+.info-big {
+  font-family: var(--display);
+  font-size: 1.4rem !important;
+  font-style: italic;
+  color: var(--ink) !important;
+  margin: 0.3rem 0;
+}
+.info-big a { transition: color 0.3s; }
+.info-big a:hover { color: var(--walnut); }
+.info-meta { font-size: 0.72rem; letter-spacing: 0.12em; color: var(--mute); }
+.socials { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.5rem; }
+.socials a {
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+  transition: color 0.3s, padding-left 0.3s;
+}
+.socials a:hover { color: var(--walnut); padding-left: 0.4rem; }
+.socials .mono { color: var(--walnut); font-size: 0.85rem; }
+
+/* FORM */
+.contact-form {
+  background: var(--paper);
+  padding: 3rem;
+  border: 1px solid var(--line);
+}
+.form-header { margin-bottom: 2.5rem; }
+.form-header h2 {
+  font-size: clamp(2rem, 3.5vw, 2.8rem);
+  line-height: 1;
+  margin-top: 1rem;
+}
+.form-header h2 em { font-style: italic; color: var(--walnut); }
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+.field { display: flex; flex-direction: column; gap: 0.5rem; }
+.field-full { grid-column: 1 / -1; }
+.field-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--walnut);
+}
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 0.9rem 0;
+  border: none;
+  border-bottom: 1px solid var(--line-strong);
+  background: transparent;
+  font-family: var(--sans);
+  font-size: 1rem;
+  color: var(--ink);
+  transition: border-color 0.3s;
+}
+.field input::placeholder, .field textarea::placeholder {
+  color: var(--mute);
+  font-style: italic;
+}
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-bottom-color: var(--ink);
+}
+.field textarea {
+  min-height: 130px;
+  resize: vertical;
+  font-family: var(--sans);
+}
+.field select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%),
+                    linear-gradient(135deg, var(--ink) 50%, transparent 50%);
+  background-position: calc(100% - 14px) 1.2em, calc(100% - 8px) 1.2em;
+  background-size: 6px 6px;
+  background-repeat: no-repeat;
+  padding-right: 30px;
+}
+
+.form-foot {
+  margin-top: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+.form-note { font-size: 0.7rem; letter-spacing: 0.1em; color: var(--mute); max-width: 30ch; }
+
+.form-message {
+  padding: 1rem 1.5rem;
+  border-left: 3px solid var(--walnut);
+  background: var(--cream);
+  margin-bottom: 1.5rem;
+  font-size: 0.92rem;
+  display: none;
+}
+.form-message.success { display: block; border-color: #5a7a4a; background: #f0f4ec; }
+.form-message.error { display: block; border-color: #a14444; background: #f8ecec; }
+
+/* MAP */
+.map-sec { padding-top: 0; }
+.map-ph { aspect-ratio: 21 / 9; min-height: 280px; }
+
+/* FINAL NOTE */
+.final-note { padding: 6rem var(--gutter); }
+.final-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 4rem;
+  align-items: end;
+}
+.final-grid h2 em { font-style: italic; color: var(--sand); }
+
+@media (max-width: 900px) {
+  .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .form-grid { grid-template-columns: 1fr; }
+  .contact-form { padding: 2rem 1.5rem; }
+  .final-grid { grid-template-columns: 1fr; gap: 2rem; }
+}
+</style>
+
+<script src="shared.js"></script>
+<script>
+const form = document.getElementById('contactForm');
+const formMsg = document.getElementById('formMessage');
+form?.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const btn = form.querySelector('.submit-btn');
+  const orig = btn.innerHTML;
+  btn.innerHTML = 'Envoi en cours…';
+  btn.disabled = true;
+  try {
+    const res = await fetch(form.action, {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { Accept: 'application/json' },
+    });
+    if (res.ok) {
+      formMsg.className = 'form-message success';
+      formMsg.textContent = '✓ Message envoyé. Je vous réponds sous 48h.';
+      form.reset();
+    } else throw new Error('send-failed');
+  } catch {
+    formMsg.className = 'form-message error';
+    formMsg.textContent = '× Le message n\'a pas pu être envoyé. Vous pouvez aussi appeler le 06 51 35 46 96.';
+  } finally {
+    btn.innerHTML = orig;
+    btn.disabled = false;
+    formMsg.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+});
+</script>
+
+</body>
+</html>

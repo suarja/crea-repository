@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galerie Robes — MIL&CENT</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2c2c2c;
+            --secondary-color: #8b7355;
+            --accent-color: #d4af37;
+            --light-bg: #faf8f5;
+            --white: #ffffff;
+            --text-dark: #333333;
+            --text-light: #666666;
+            --border-color: #e5e5e5;
+            --shadow-sm: 0 5px 15px rgba(0,0,0,0.05);
+            --shadow-md: 0 10px 30px rgba(0,0,0,0.08);
+            --shadow-lg: 0 20px 50px rgba(0,0,0,0.12);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--light-bg);
+            line-height: 1.6;
+        }
+        h1, h2, h3, h4 { font-family: 'Playfair Display', serif; }
+
+        /* Header */
+        header {
+            background: var(--white);
+            box-shadow: var(--shadow-sm);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        header.scrolled { box-shadow: var(--shadow-md); }
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+        }
+        .logo-img {
+            width: 55px;
+            height: 55px;
+            object-fit: contain;
+            border-radius: 50%;
+            transition: transform 0.3s;
+        }
+        .logo-container:hover .logo-img { transform: rotate(5deg); }
+        .brand-name {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            letter-spacing: 2px;
+        }
+        .brand-name span { color: var(--secondary-color); }
+        .nav-links { display: flex; list-style: none; gap: 2rem; }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+            position: relative;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-color);
+            transition: width 0.3s;
+        }
+        .nav-links a:hover { color: var(--secondary-color); }
+        .nav-links a:hover::after { width: 100%; }
+
+        .mobile-menu { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+        .mobile-menu span { width: 24px; height: 2px; background: var(--primary-color); transition: 0.3s; }
+        .mobile-menu.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+        .mobile-menu.active span:nth-child(2) { opacity: 0; }
+        .mobile-menu.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+        /* Page Header */
+        .page-header {
+            margin-top: 80px;
+            background: linear-gradient(135deg, rgba(139,115,85,0.9), rgba(212,175,55,0.9)), url('https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=1200') center/cover;
+            color: var(--white);
+            padding: 6rem 2rem;
+            text-align: center;
+            position: relative;
+        }
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.3);
+        }
+        .page-header h1 { font-size: 3.2rem; margin-bottom: 1rem; position: relative; z-index: 2; }
+        .page-header p { font-size: 1.2rem; opacity: 0.95; position: relative; z-index: 2; max-width: 700px; margin: 0 auto; }
+
+        /* Gallery Section */
+        .robe-gallery {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+        .gallery-intro {
+            text-align: center;
+            margin-bottom: 4rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease;
+        }
+        .gallery-intro.visible { opacity: 1; transform: translateY(0); }
+        .gallery-intro h2 {
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        .gallery-intro p {
+            color: var(--text-light);
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 3rem;
+        }
+
+        .gallery-item {
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            opacity: 0;
+            transform: translateY(40px);
+        }
+        .gallery-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+            transition-delay: calc(var(--i) * 0.15s);
+        }
+        .gallery-item:hover {
+            transform: translateY(-12px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .gallery-image {
+            position: relative;
+            height: 420px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        .gallery-image::after {
+            content: '\f002';
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            font-size: 2rem;
+            color: var(--white);
+            background: rgba(139,115,85,0.8);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s ease;
+            z-index: 2;
+            pointer-events: none;
+        }
+        .gallery-image:hover::after {
+            transform: translate(-50%, -50%) scale(1);
+        }
+        .gallery-image:hover .gallery-image-overlay {
+            opacity: 1;
+        }
+        
+        .gallery-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        .gallery-item:hover .gallery-image img { transform: scale(1.08); }
+
+        .product-overlay {
+            position: absolute;
+            z-index: 1000;
+            top: 0px;
+            left: 0;
+            pointer-events: none;
+        }
+        .product-overlay img {
+            width: 200px;
+            max-width: 80%;
+        }
+
+        .gallery-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--accent-color);
+            color: var(--white);
+            padding: 0.4rem 0.9rem;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        .gallery-presentation {
+            padding: 2rem;
+            border-top: 3px solid var(--accent-color);
+        }
+        .gallery-presentation h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.8rem;
+            color: var(--primary-color);
+        }
+        .gallery-desc {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+            min-height: 4.2em;
+        }
+
+        .gallery-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            margin-bottom: 1.2rem;
+            padding-bottom: 1.2rem;
+            border-bottom: 1px dashed var(--border-color);
+        }
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            color: var(--text-dark);
+        }
+        .meta-item i { color: var(--secondary-color); font-size: 1rem; }
+
+        .gallery-price {
+            font-size: 1.4rem;
+            color: var(--secondary-color);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: baseline;
+            gap: 0.3rem;
+        }
+        .gallery-price span { font-size: 0.9rem; color: var(--text-light); font-weight: 400; }
+
+        .gallery-btn {
+            display: block;
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
+            color: var(--white);
+            text-align: center;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        .gallery-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(139,115,85,0.35);
+        }
+
+        /* --- MODAL STYLES --- */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(44, 44, 44, 0.85);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            overflow-y: auto;
+            padding: 2rem;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: var(--white);
+            border-radius: 16px;
+            max-width: 1000px;
+            width: 100%;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.4);
+            position: relative;
+            transform: translateY(30px) scale(0.95);
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            overflow: hidden;
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: translateY(0) scale(1);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 40px;
+            height: 40px;
+            background: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, background 0.3s;
+            font-size: 1.2rem;
+            color: var(--primary-color);
+        }
+
+        .modal-close:hover {
+            transform: rotate(90deg);
+            background: var(--light-bg);
+        }
+
+        .modal-body {
+            display: flex;
+            flex-direction: row;
+        }
+
+        .modal-image-section {
+            flex: 1 1 450px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            padding: 1.5rem;
+        }
+
+        .modal-main-image {
+            width: 100%;
+            height: 450px;
+            border-radius: 12px;
+            overflow: hidden;
+            background: var(--light-bg);
+        }
+
+        .modal-main-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: opacity 0.3s ease;
+        }
+
+        /* MINIATURES */
+        .modal-thumbnails {
+            display: flex;
+            gap: 0.8rem;
+            justify-content: center;
+        }
+
+        .modal-thumb {
+            width: 80px;
+            height: 80px;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: all 0.3s ease;
+            opacity: 0.6;
+        }
+
+        .modal-thumb:hover {
+            opacity: 1;
+            transform: translateY(-3px);
+        }
+
+        .modal-thumb.active {
+            border-color: var(--accent-color);
+            opacity: 1;
+            box-shadow: 0 5px 15px rgba(212,175,55,0.3);
+        }
+
+        .modal-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .modal-details {
+            flex: 1 1 350px;
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .modal-badge {
+            display: inline-block;
+            background: var(--accent-color);
+            color: var(--white);
+            padding: 0.4rem 0.9rem;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            align-self: flex-start;
+        }
+
+        .modal-title {
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .modal-desc {
+            color: var(--text-light);
+            font-size: 1rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .modal-meta {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .modal-price {
+            font-size: 1.8rem;
+            color: var(--secondary-color);
+            font-weight: 700;
+            margin-bottom: 2rem;
+        }
+        .modal-price span { font-size: 1rem; color: var(--text-light); font-weight: 400; }
+
+        .modal-btn {
+            display: block;
+            width: 100%;
+            padding: 1.2rem;
+            background: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
+            color: var(--white);
+            text-align: center;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+        }
+        .modal-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(139,115,85,0.35);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 3rem 2rem 2rem;
+            text-align: center;
+            margin-top: 4rem;
+        }
+        footer a { color: var(--accent-color); text-decoration: none; }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .nav-links { display: none; }
+            .mobile-menu { display: flex; }
+            .page-header h1 { font-size: 2.2rem; }
+            .gallery-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .gallery-image { height: 350px; }
+            
+            /* Modal Responsive */
+            .modal-body { flex-direction: column; }
+            .modal-main-image { height: 300px; }
+            .modal-details { padding: 2rem; }
+            .modal-title { font-size: 1.8rem; }
+            .modal-overlay { padding: 1rem; }
+            .modal-thumb { width: 60px; height: 60px; }
+        }
+    </style>
+</head>
+<body>
+    <header id="header">
+        <nav>
+            <a href="index.html" class="logo-container">
+                <img src="logo_m.png" alt="Logo MIL&CENT" class="logo-img">
+                <div class="brand-name">MIL<span>&</span>CENT</div>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="about.html">Présentation</a></li>
+                <li><a href="robe.html">Collection</a></li>
+                <li><a href="tarifs.html">Tarifs</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="mobile-menu" id="mobileMenu">
+                <span></span><span></span><span></span>
+            </div>
+        </nav>
+    </header>
+
+    <div class="page-header">
+        <h1>Galerie Robes</h1>
+        <p>Des créations uniques pour chaque occasion, confectionnées à la main avec des matières rares.</p>
+    </div>
+
+    <section class="robe-gallery">
+        <div class="gallery-intro" data-animate>
+            <h2>Nos Réalisations</h2>
+            <p>Cliquez sur une photo pour découvrir les détails de la création.</p>
+        </div>
+
+        <div class="gallery-grid">
+            <!-- Item 1 -->
+            <article class="gallery-item" data-animate style="--i: 0"
+                data-main="robe.jpg"
+                data-thumb1="robe.jpg"
+                data-thumb2="robe.jpg">
+                <div class="gallery-image">
+                    <img src="robe.jpg" alt="Robe de Soirée Élégance">
+                    <div class="product-overlay">
+                        <img src="img_nouveaute.png" width="255" alt="Nouveautés">
+                    </div>
+                    <span class="gallery-badge">Populaire</span>
+                </div>
+                <div class="gallery-presentation">
+                    <h3>Robe de Soirée Élégance</h3>
+                    <p class="gallery-desc">Robe longue en soie naturelle avec drapé asymétrique. Parfaite pour les occasions spéciales et les soirées prestigieuses.</p>
+                    <div class="gallery-meta">
+                        <span class="meta-item"><i class="fas fa-clock"></i> 4-6 semaines</span>
+                        <span class="meta-item"><i class="fas fa-ruler-combined"></i> Sur mesure</span>
+                    </div>
+                    <div class="gallery-price">À partir de 220 € <span>/ pièce</span></div>
+                    <a href="contact.html" class="gallery-btn">Commander cette création</a>
+                </div>
+            </article>
+
+            <!-- Item 2 -->
+            <article class="gallery-item" data-animate style="--i: 1"
+                data-main="images/galerie/sur_mesure_1.jpg"
+                data-thumb1="images/galerie/sur_mesure_1.jpg"
+                data-thumb2="images/galerie/sur_mesure_1.jpg">
+                <div class="gallery-image">
+                    <img src="images/galerie/sur_mesure_1.jpg" alt="Robe de Mariée Rêve">
+                    <span class="gallery-badge">Haute Couture</span>
+                </div>
+                <div class="gallery-presentation">
+                    <h3>Robe de Mariée Rêve</h3>
+                    <p class="gallery-desc">Création haute couture en dentelle de Calais. Une robe unique pour le plus beau jour de votre vie, avec finitions délicates.</p>
+                    <div class="gallery-meta">
+                        <span class="meta-item"><i class="fas fa-clock"></i> 10-16 semaines</span>
+                        <span class="meta-item"><i class="fas fa-gem"></i> Dentelle premium</span>
+                    </div>
+                    <div class="gallery-price">À partir de 750 € <span>/ pièce</span></div>
+                    <a href="contact.html" class="gallery-btn">Commander cette création</a>
+                </div>
+            </article>
+
+            <!-- Item 3 -->
+			<article class="gallery-item" data-animate style="--i: 2"
+                data-main="images/galerie/sur mesure.jpg"
+                data-thumb1="images/galerie/sur mesure.jpg"
+                data-thumb2="images/galerie/sur mesure.jpg">
+                <div class="gallery-image">
+                    <img src="images/galerie/sur mesure.jpg" alt="Robe de Cérémonie Enfant">
+                </div>
+                <div class="gallery-presentation">
+                    <h3>Robe de Cérémonie Enfant</h3>
+                    <p class="gallery-desc">Robe en tulle et dentelle pour petite fille. Parfaite pour les baptêmes, mariages et cérémonies. Confort et élégance garantis.</p>
+                    <div class="gallery-meta">
+                        <span class="meta-item"><i class="fas fa-clock"></i> 3-5 semaines</span>
+                        <span class="meta-item"><i class="fas fa-child"></i> 2 à 14 ans</span>
+                    </div>
+                    <div class="gallery-price">À partir de 110 € <span>/ pièce</span></div>
+                    <a href="contact.html" class="gallery-btn">Commander cette création</a>
+                </div>
+            </article>
+            <!-- Item 4 -->
+            <article class="gallery-item" data-animate style="--i: 3"
+                data-main="images/galerie/combi_.jpg"
+                data-thumb1="images/galerie/combi_.jpg"
+                data-thumb2="images/galerie/combi_.jpg">
+                <div class="gallery-image">
+                    <img src="images/galerie/combi_1.jpg" alt="Robe de Jour Classique">
+                </div>
+                <div class="gallery-presentation">
+                    <h3>Robe de Jour Classique</h3>
+                    <p class="gallery-desc">Robe de jour intemporelle, coupe droite ou évasée. Idéale pour le quotidien avec élégance, en coton ou lin respirant.</p>
+                    <div class="gallery-meta">
+                        <span class="meta-item"><i class="fas fa-clock"></i> 3-4 semaines</span>
+                        <span class="meta-item"><i class="fas fa-tshirt"></i> Coton / Lin</span>
+                    </div>
+                    <div class="gallery-price">À partir de 150 € <span>/ pièce</span></div>
+                    <a href="contact.html" class="gallery-btn">Commander cette création</a>
+                </div>
+            </article>
+
+            <!-- Item 5 -->
+            <article class="gallery-item" data-animate style="--i: 4"
+                data-main="images/galerie/robe_bl.jpg"
+                data-thumb1="images/galerie/robe_bl.jpg"
+                data-thumb2="images/galerie/robe_bl.jpg">
+                <div class="gallery-image">
+                    <img src="images/galerie/robe_bl.jpg" alt="Robe Cocktail Chic">
+                </div>
+                <div class="gallery-presentation">
+                    <h3>Robe Cocktail Chic</h3>
+                    <p class="gallery-desc">Robe mi-longue structurée, parfaite pour les cocktails et événements semi-formels. Coupe flatteuse et tissu satiné.</p>
+                    <div class="gallery-meta">
+                        <span class="meta-item"><i class="fas fa-clock"></i> 4-5 semaines</span>
+                        <span class="meta-item"><i class="fas fa-wine-glass-alt"></i> Satin / Crêpe</span>
+                    </div>
+                    <div class="gallery-price">À partir de 190 € <span>/ pièce</span></div>
+                    <a href="contact.html" class="gallery-btn">Commander cette création</a>
+                </div>
+            </article>
+
+            <!-- Item 6 -->
+            <article class="gallery-item" data-animate style="--i: 5"
+                data-main="images/galerie/robe_rg.jpg"
+                data-thumb1="images/galerie/robe_rg.jpg"
+                data-thumb2="images/galerie/robe_rg.jpg">
+                <div class="gallery-image">
+                    <img src="images/galerie/robe_rg.jpg" alt="Robe Bohème Liberty">
+                </div>
+                <div class="gallery-presentation">
+                    <h3>Robe Bohème Liberty</h3>
+                    <p class="gallery-desc">Robe fluide en coton imprimé liberty. Style décontracté et romantique pour l'été, idéale pour les occasions en plein air.</p>
+                    <div class="gallery-meta">
+                        <span class="meta-item"><i class="fas fa-clock"></i> 3-4 semaines</span>
+                        <span class="meta-item"><i class="fas fa-leaf"></i> Coton liberty</span>
+                    </div>
+                    <div class="gallery-price">À partir de 165 € <span>/ pièce</span></div>
+                    <a href="contact.html" class="gallery-btn">Commander cette création</a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 <a href="index.html">MIL&CENT</a> · Tous droits réservés</p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem; opacity: 0.8;">Haute Couture Artisanale depuis 2013</p>
+    </footer>
+
+    <!-- MODAL STRUCTURE -->
+    <div class="modal-overlay" id="productModal">
+        <div class="modal-content">
+            <div class="modal-close" id="closeModal">&times;</div>
+            <div class="modal-body">
+                <div class="modal-image-section">
+                    <div class="modal-main-image">
+                        <img id="modalMainImg" src="" alt="">
+                    </div>
+                    <!-- MINIATURES -->
+                    <div class="modal-thumbnails" id="modalThumbnails">
+                        <!-- Les miniatures seront injectées par JavaScript -->
+                    </div>
+                </div>
+                <div class="modal-details">
+                    <span id="modalBadge" class="modal-badge" style="display:none;"></span>
+                    <h2 id="modalTitle" class="modal-title"></h2>
+                    <p id="modalDesc" class="modal-desc"></p>
+                    <div id="modalMeta" class="modal-meta"></div>
+                    <div id="modalPrice" class="modal-price"></div>
+                    <a href="contact.html" class="modal-btn">Commander cette création</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            document.getElementById('header').classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // Mobile menu toggle
+        document.getElementById('mobileMenu').addEventListener('click', function() {
+            this.classList.toggle('active');
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+            navLinks.style.position = 'absolute';
+            navLinks.style.top = '100%';
+            navLinks.style.left = '0';
+            navLinks.style.right = '0';
+            navLinks.style.flexDirection = 'column';
+            navLinks.style.background = 'var(--white)';
+            navLinks.style.padding = '2rem';
+            navLinks.style.boxShadow = 'var(--shadow-md)';
+        });
+
+        // Scroll animation observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+
+        document.querySelectorAll('[data-animate]').forEach(el => {
+            observer.observe(el);
+        });
+
+        // --- MODAL LOGIC WITH THUMBNAILS ---
+        const modal = document.getElementById('productModal');
+        const closeModal = document.getElementById('closeModal');
+        const modalMainImg = document.getElementById('modalMainImg');
+        const modalThumbnails = document.getElementById('modalThumbnails');
+        const modalBadge = document.getElementById('modalBadge');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalDesc = document.getElementById('modalDesc');
+        const modalMeta = document.getElementById('modalMeta');
+        const modalPrice = document.getElementById('modalPrice');
+
+        let currentImages = [];
+        let currentImageIndex = 0;
+
+        // Fonction pour changer l'image principale
+        function setMainImage(index) {
+            currentImageIndex = index;
+            const img = modalMainImg;
+            
+            // Effet de transition
+            img.style.opacity = '0';
+            setTimeout(() => {
+                img.src = currentImages[index];
+                img.style.opacity = '1';
+            }, 200);
+
+            // Mise à jour des classes actives sur les miniatures
+            document.querySelectorAll('.modal-thumb').forEach((thumb, i) => {
+                thumb.classList.toggle('active', i === index);
+            });
+        }
+
+        // Ouvrir la modal
+        document.querySelectorAll('.gallery-image').forEach(imgWrapper => {
+            imgWrapper.addEventListener('click', function(e) {
+                if (e.target.closest('.gallery-btn') || e.target.closest('a')) return;
+                
+                const item = this.closest('.gallery-item');
+                
+                // Récupérer les images depuis les attributs data
+                const mainImg = item.dataset.main;
+                const thumb1 = item.dataset.thumb1;
+                const thumb2 = item.dataset.thumb2;
+                
+                currentImages = [mainImg, thumb1, thumb2];
+                
+                // Configurer l'image principale
+                modalMainImg.src = mainImg;
+                modalMainImg.alt = this.querySelector('img').alt;
+                
+                // Générer les miniatures
+                modalThumbnails.innerHTML = currentImages.map((src, index) => `
+                    <div class="modal-thumb ${index === 0 ? 'active' : ''}" data-index="${index}">
+                        <img src="${src}" alt="Vue ${index + 1}">
+                    </div>
+                `).join('');
+                
+                // Ajouter les événements de clic sur les miniatures
+                document.querySelectorAll('.modal-thumb').forEach(thumb => {
+                    thumb.addEventListener('click', function() {
+                        setMainImage(parseInt(this.dataset.index));
+                    });
+                });
+                
+                // Remplir les autres données
+                const badge = item.querySelector('.gallery-badge');
+                if (badge) {
+                    modalBadge.textContent = badge.textContent;
+                    modalBadge.style.display = 'inline-block';
+                } else {
+                    modalBadge.style.display = 'none';
+                }
+
+                modalTitle.textContent = item.querySelector('h3').textContent;
+                modalDesc.textContent = item.querySelector('.gallery-desc').textContent;
+                modalMeta.innerHTML = item.querySelector('.gallery-meta').innerHTML;
+                modalPrice.innerHTML = item.querySelector('.gallery-price').innerHTML;
+
+                // Afficher la modal
+                modal.style.display = 'flex';
+                setTimeout(() => modal.classList.add('active'), 10);
+                document.body.style.overflow = 'hidden';
+            });
+        });
+
+        // Fermer la modal
+        function hideModal() {
+            modal.classList.remove('active');
+            setTimeout(() => {
+                modal.style.display = 'none';
+                document.body.style.overflow = '';
+            }, 300);
+        }
+
+        closeModal.addEventListener('click', hideModal);
+        
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) hideModal();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal.classList.contains('active')) hideModal();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/project/milcent/index.html"
+    },
+    {
+      "source": "/:path*",
+      "destination": "/project/milcent/:path*"
+    }
+  ]
+}

@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Robes de mariée — MIL & CENT</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header" id="header">
+  <nav class="nav">
+    <a href="index.html" class="brand">
+      <span class="brand-mark">Mil<span class="amp">&amp;</span>Cent</span>
+      <span class="brand-sub">Atelier · 2013</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Atelier</a></li>
+      <li><a href="about.html">Présentation</a></li>
+      <li class="has-drop">
+        <a href="#" class="drop-trigger active">Sur-mesure</a>
+        <div class="dropdown">
+          <a href="mariage.html">Mariage</a>
+          <a href="soiree.html">Soirée</a>
+          <a href="robe.html">Robes</a>
+          <a href="haut.html">Hauts</a>
+          <a href="jupe.html">Jupes</a>
+        </div>
+      </li>
+      <li><a href="cours.html">Cours de couture</a></li>
+      <li><a href="tarifs.html">Tarifs</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="contact.html" class="link-arrow" style="font-size: 0.7rem; padding-bottom: 0.2rem;">Rendez-vous</a>
+    </div>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu"><span></span><span></span></button>
+  </nav>
+</header>
+
+<section class="page-hero">
+  <div class="page-hero-text">
+    <div class="crumbs"><a href="index.html">Atelier</a> &nbsp;/&nbsp; Sur-mesure &nbsp;/&nbsp; Mariage</div>
+    <h1 data-reveal>Robes de<br><em>mariée</em>.</h1>
+    <p data-reveal data-delay="1" style="margin-top: 2rem;">
+      Une création unique pour le jour qui compte. De l'esquisse au dernier
+      bouton — 8 à 16 semaines de travail, trois essayages, finitions à la main.
+    </p>
+  </div>
+  <div class="page-hero-meta">
+    <span class="ref">Collection · Mariage</span>
+    <span class="ref">À partir de 450 €</span>
+    <span class="ref">8–16 semaines</span>
+  </div>
+</section>
+
+<!-- Filter strip -->
+<section class="filter-strip">
+  <div class="filter-inner">
+    <span class="mono filter-label">Filtrer ·</span>
+    <button class="filter-btn active" data-filter="all">Tout</button>
+    <button class="filter-btn" data-filter="dentelle">Dentelle</button>
+    <button class="filter-btn" data-filter="soie">Soie</button>
+    <button class="filter-btn" data-filter="bohème">Bohème</button>
+    <button class="filter-btn" data-filter="classique">Classique</button>
+    <button class="filter-btn" data-filter="civil">Mariage civil</button>
+  </div>
+</section>
+
+<!-- Editorial gallery -->
+<section class="section gallery">
+  <div class="gallery-grid" id="galleryGrid">
+
+    <article class="gal-item gal-tall" data-cat="dentelle" data-reveal>
+      <div class="ph has-img">
+        <span class="ph-tag">N° 047</span>
+        <img src="img/mariage_3.jpg" alt="Robe Aurore">
+      </div>
+      <div class="gal-body">
+        <span class="mono">N° 047 · Mariage</span>
+        <h3>Aurore</h3>
+        <p data-desc>Robe longue en dentelle de Calais, dos nu, traîne courte. Voile assorti.</p>
+        <div class="gal-row">
+          <span class="gal-meta" data-meta>Dentelle · 14 sem.</span>
+          <span class="gal-price" data-price>à partir de 980 €</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="gal-item" data-cat="soie" data-reveal data-delay="1">
+      <div class="ph has-img">
+        <span class="ph-tag">N° 039</span>
+        <img src="img/mariage_2.jpg" alt="Robe Liane">
+      </div>
+      <div class="gal-body">
+        <span class="mono">N° 039 · Mariage</span>
+        <h3>Liane</h3>
+        <p data-desc>Coupe fluide, dos ouvert, soie sauvage drapée. Pour cérémonie en extérieur.</p>
+        <div class="gal-row">
+          <span class="gal-meta" data-meta>Soie · 10 sem.</span>
+          <span class="gal-price" data-price>à partir de 750 €</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="gal-item" data-cat="classique" data-reveal data-delay="2">
+      <div class="ph has-img">
+        <span class="ph-tag">N° 035</span>
+        <img src="img/haut_2.jpg" alt="Robe Adèle">
+      </div>
+      <div class="gal-body">
+        <span class="mono">N° 035 · Mariage</span>
+        <h3>Adèle</h3>
+        <p data-desc>Ligne A classique, bustier structuré, jupe ample. Le grand classique revisité.</p>
+        <div class="gal-row">
+          <span class="gal-meta" data-meta>Satin · 12 sem.</span>
+          <span class="gal-price" data-price>à partir de 850 €</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="gal-item gal-wide" data-cat="bohème" data-reveal>
+      <div class="ph has-img">
+        <span class="ph-tag">N° 031</span>
+        <img src="img/combi_1.jpg" alt="Robe Wilde">
+      </div>
+      <div class="gal-body">
+        <span class="mono">N° 031 · Mariage</span>
+        <h3>Wilde</h3>
+        <p data-desc>Robe bohème, manches longues en tulle brodé, ceinture soie. Mariage champêtre.</p>
+        <div class="gal-row">
+          <span class="gal-meta" data-meta>Tulle · 16 sem.</span>
+          <span class="gal-price" data-price>à partir de 1 200 €</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="gal-item gal-tall" data-cat="dentelle" data-reveal data-delay="1">
+      <div class="ph has-img">
+        <span class="ph-tag">N° 026</span>
+        <img src="img/mariage_1.jpg" alt="Robe Inès">
+      </div>
+      <div class="gal-body">
+        <span class="mono">N° 026 · Mariage</span>
+        <h3>Inès</h3>
+        <p data-desc>Ligne sirène, dentelle ivoire, dos transparent illusion. Cérémonie religieuse.</p>
+        <div class="gal-row">
+          <span class="gal-meta" data-meta>Dentelle · 14 sem.</span>
+          <span class="gal-price" data-price>à partir de 1 100 €</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="gal-item" data-cat="civil" data-reveal data-delay="2">
+      <div class="ph">
+        <span class="ph-tag">N° 022</span>
+        <div class="ph-label">Robe <em>Lou</em><br><small>crêpe de Chine</small></div>
+      </div>
+      <div class="gal-body">
+        <span class="mono">N° 022 · Civil</span>
+        <h3>Lou</h3>
+        <p data-desc>Robe courte, ligne droite, col rond. Pour le mariage civil.</p>
+        <div class="gal-row">
+          <span class="gal-meta" data-meta>Crêpe · 6 sem.</span>
+          <span class="gal-price" data-price>à partir de 480 €</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="gal-item" data-cat="bohème" data-reveal>
+      <div class="ph">
+        <span class="ph-tag">N° 018</span>
+        <div class="ph-label">Ensemble <em>Eden</em><br><small>jupe + haut dentelle</small></div>
+      </div>
+      <div class="gal-body">
+        <span class="mono">N° 018 · Mariage</span>
+        <h3>Eden</h3>
+        <p data-desc>Ensemble deux pièces, haut court en dentelle, jupe longue plissée.</p>
+        <div class="gal-row">
+          <span class="gal-meta" data-meta>Dentelle + soie · 12 sem.</span>
+          <span class="gal-price" data-price>à partir de 920 €</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="gal-item gal-tall" data-cat="soie" data-reveal data-delay="1">
+      <div class="ph">
+        <span class="ph-tag">N° 012</span>
+        <div class="ph-label">Robe <em>Soleil</em><br><small>soie + traîne</small></div>
+      </div>
+      <div class="gal-body">
+        <span class="mono">N° 012 · Mariage</span>
+        <h3>Soleil</h3>
+        <p data-desc>Robe princesse modernisée, traîne 1.5m, manches transparentes brodées.</p>
+        <div class="gal-row">
+          <span class="gal-meta" data-meta>Soie + tulle · 18 sem.</span>
+          <span class="gal-price" data-price>sur devis · 1&nbsp;800 €+</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="gal-item" data-cat="classique" data-reveal data-delay="2">
+      <div class="ph">
+        <span class="ph-tag">N° 008</span>
+        <div class="ph-label">Robe <em>Margot</em><br><small>crêpe sablé</small></div>
+      </div>
+      <div class="gal-body">
+        <span class="mono">N° 008 · Mariage</span>
+        <h3>Margot</h3>
+        <p data-desc>Coupe minimaliste, bretelles fines, dos en V. Pour la simplicité absolue.</p>
+        <div class="gal-row">
+          <span class="gal-meta" data-meta>Crêpe · 8 sem.</span>
+          <span class="gal-price" data-price>à partir de 620 €</span>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- BIG INFO STRIP -->
+<section class="section section-dark info-strip">
+  <div class="info-strip-grid">
+    <div data-reveal>
+      <span class="eyebrow" style="color: var(--sand);">Comment ça marche</span>
+      <h2 style="margin-top: 1.5rem; font-size: clamp(2.2rem, 4vw, 3.4rem);">
+        De l'esquisse<br>à l'<em>autel</em>.
+      </h2>
+    </div>
+    <ol class="info-steps" data-reveal data-delay="1">
+      <li><span class="mono">01</span> Rendez-vous découverte gratuit (60&nbsp;min).</li>
+      <li><span class="mono">02</span> Esquisses, choix matières, devis personnalisé.</li>
+      <li><span class="mono">03</span> Patron coupé main, premier essayage en toile.</li>
+      <li><span class="mono">04</span> Confection, deux essayages, finitions main.</li>
+      <li><span class="mono">05</span> Livraison en housse, 2 semaines avant le jour J.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section big-cta">
+  <div class="big-cta-inner" data-reveal>
+    <h2 class="display-lg">
+      Votre robe<br>vous <em>attend</em>.
+    </h2>
+    <p>Le premier rendez-vous est gratuit. On parle de votre projet, on regarde des matières, on dessine.</p>
+    <div class="big-cta-actions">
+      <a href="contact.html" class="btn">Prendre rendez-vous <span class="btn-arrow">→</span></a>
+      <a href="tarifs.html" class="link-arrow">Voir les tarifs détaillés</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="brand-mark">Mil<span class="amp">&amp;</span>Cent</span>
+      <p>Atelier de couture sur-mesure et cours de couture à Chuisnes (28). Fondé par Edline Milcent en 2013.</p>
+    </div>
+    <div>
+      <h4>Atelier</h4>
+      <ul>
+        <li><a href="about.html">Présentation</a></li>
+        <li><a href="cours.html">Cours de couture</a></li>
+        <li><a href="tarifs.html">Tarifs</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Sur-mesure</h4>
+      <ul>
+        <li><a href="mariage.html">Mariage</a></li>
+        <li><a href="soiree.html">Soirée</a></li>
+        <li><a href="robe.html">Robes</a></li>
+        <li><a href="haut.html">Hauts</a></li>
+        <li><a href="jupe.html">Jupes</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <address>
+        13 rue des Perruches<br>
+        28190 Chuisnes<br><br>
+        +33 6 51 35 46 96<br>
+        miletcent@hotmail.fr
+      </address>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Mil & Cent · Tous droits réservés</span>
+    <span>Atelier · Chuisnes · 28</span>
+  </div>
+</footer>
+
+<!-- ============================================ GALLERY STYLES ============================================ -->
+<style>
+.filter-strip {
+  padding: 0 var(--gutter);
+  max-width: var(--max);
+  margin: 0 auto 3rem;
+  border-bottom: 1px solid var(--line);
+}
+.filter-inner {
+  display: flex;
+  gap: 1.5rem;
+  padding: 1.5rem 0;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.filter-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--mute);
+}
+.filter-btn {
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  letter-spacing: 0.05em;
+  padding: 0.5rem 1rem;
+  border: 1px solid transparent;
+  color: var(--ink-soft);
+  transition: all 0.3s;
+}
+.filter-btn:hover { color: var(--ink); border-color: var(--line-strong); }
+.filter-btn.active { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+
+.gallery { padding-top: 0; }
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem 2rem;
+}
+.gal-item {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  cursor: pointer;
+  transition: transform 0.5s cubic-bezier(0.2, 0, 0.2, 1);
+}
+.gal-item:hover { transform: translateY(-6px); }
+.gal-item.hidden { display: none; }
+.gal-item .ph { aspect-ratio: 3 / 4; }
+.gal-item.gal-tall { grid-row: span 1; }
+.gal-item.gal-tall .ph { aspect-ratio: 3 / 5; }
+.gal-item.gal-wide { grid-column: span 2; }
+.gal-item.gal-wide .ph { aspect-ratio: 16 / 11; }
+
+.gal-body { display: flex; flex-direction: column; gap: 0.6rem; }
+.gal-body .mono {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--mute);
+}
+.gal-body h3 {
+  font-size: clamp(1.4rem, 2vw, 1.8rem);
+  line-height: 1.05;
+}
+.gal-body h3 em { font-style: italic; color: var(--walnut); }
+.gal-body p {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+.gal-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-top: 0.8rem;
+  margin-top: 0.4rem;
+  border-top: 1px solid var(--line);
+  gap: 1rem;
+}
+.gal-meta {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--ink-soft);
+}
+.gal-price {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* INFO STRIP */
+.info-strip { padding: 6rem var(--gutter); }
+.info-strip-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 5rem;
+  align-items: start;
+}
+.info-steps {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+.info-steps li {
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  gap: 1.5rem;
+  padding: 1.4rem 0;
+  border-top: 1px solid rgba(244,237,228,0.15);
+  font-family: var(--display);
+  font-size: clamp(1.15rem, 1.8vw, 1.4rem);
+  line-height: 1.4;
+  color: rgba(244,237,228,0.92);
+}
+.info-steps li:last-child { border-bottom: 1px solid rgba(244,237,228,0.15); }
+.info-steps .mono {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  color: var(--sand);
+  padding-top: 0.4rem;
+}
+
+/* BIG CTA */
+.big-cta { text-align: center; padding: 8rem var(--gutter); }
+.big-cta-inner {
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  align-items: center;
+}
+.big-cta-inner h2 em { font-style: italic; color: var(--walnut); }
+.big-cta-inner p {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--ink-soft);
+  max-width: 48ch;
+}
+.big-cta-actions {
+  display: flex;
+  gap: 2rem;
+  margin-top: 1.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+@media (max-width: 900px) {
+  .gallery-grid { grid-template-columns: 1fr 1fr; gap: 2rem 1.2rem; }
+  .gal-item.gal-wide { grid-column: span 2; }
+  .info-strip-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+}
+@media (max-width: 600px) {
+  .gallery-grid { grid-template-columns: 1fr; }
+  .gal-item.gal-wide { grid-column: span 1; }
+}
+</style>
+
+<script src="shared.js"></script>
+<script>
+// Filter
+const filterBtns = document.querySelectorAll('.filter-btn');
+const galItems = document.querySelectorAll('.gal-item');
+filterBtns.forEach(b => b.addEventListener('click', () => {
+  filterBtns.forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  const f = b.dataset.filter;
+  galItems.forEach(it => {
+    it.classList.toggle('hidden', f !== 'all' && it.dataset.cat !== f);
+  });
+}));
+
+// Cinema view
+galItems.forEach((item, i) => {
+  item.addEventListener('click', () => {
+    const visible = [...galItems].filter(x => !x.classList.contains('hidden'));
+    const idx = visible.indexOf(item);
+    window.openCinema(visible, idx);
+  });
+});
+</script>
+
+</body>
+</html>

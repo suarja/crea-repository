@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hauts — MIL & CENT</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header" id="header">
+  <nav class="nav">
+    <a href="index.html" class="brand">
+      <span class="brand-mark">Mil<span class="amp">&amp;</span>Cent</span>
+      <span class="brand-sub">Atelier · 2013</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Atelier</a></li>
+      <li><a href="about.html">Présentation</a></li>
+      <li class="has-drop">
+        <a href="#" class="drop-trigger active">Sur-mesure</a>
+        <div class="dropdown">
+          <a href="mariage.html">Mariage</a>
+          <a href="soiree.html">Soirée</a>
+          <a href="robe.html">Robes</a>
+          <a href="haut.html">Hauts</a>
+          <a href="jupe.html">Jupes</a>
+        </div>
+      </li>
+      <li><a href="cours.html">Cours de couture</a></li>
+      <li><a href="tarifs.html">Tarifs</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="contact.html" class="link-arrow" style="font-size: 0.7rem; padding-bottom: 0.2rem;">Rendez-vous</a>
+    </div>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu"><span></span><span></span></button>
+  </nav>
+</header>
+
+<section class="page-hero">
+  <div class="page-hero-text">
+    <div class="crumbs"><a href="index.html">Atelier</a> &nbsp;/&nbsp; Sur-mesure &nbsp;/&nbsp; Hauts</div>
+    <h1 data-reveal><em>Hauts</em><br>& blouses.</h1>
+    <p data-reveal data-delay="1" style="margin-top: 2rem;">Blouses, chemisiers, hauts de soirée. Les pièces qu'on porte tous les jours méritent autant d'attention que les autres.</p>
+  </div>
+  <div class="page-hero-meta">
+    <span class="ref">Collection · Hauts</span>
+    <span class="ref">À partir de 85 €</span>
+    <span class="ref">2–3 semaines</span>
+  </div>
+</section>
+
+<!-- Filter strip -->
+<section class="filter-strip">
+  <div class="filter-inner">
+    <span class="mono filter-label">Filtrer ·</span>
+    <button class="filter-btn active" data-filter="all">Tout</button>
+    <button class="filter-btn" data-filter="blouse">Blouse</button>
+    <button class="filter-btn" data-filter="chemisier">Chemisier</button>
+    <button class="filter-btn" data-filter="crop">Crop</button>
+    <button class="filter-btn" data-filter="pull">Pull</button>
+    <button class="filter-btn" data-filter="soiree">Soirée</button>
+  </div>
+</section>
+
+<!-- Editorial gallery -->
+<section class="section gallery">
+  <div class="gallery-grid" id="galleryGrid">
+
+    <article class="gal-item gal-tall" data-cat="blouse" data-reveal>
+      <div class="ph has-img">
+        <span class="ph-tag">N° 132</span>
+        <img src="img/haut.jpg" alt="Blouse Liberty">
+      </div>
+      <div class="gal-body">
+        <span class="mono">N° 132 · Jour</span>
+        <h3>Liberty</h3>
+        <p data-desc>Blouse manches ballons, Liberty Tana Lawn, col Claudine.</p>
+        <div class="gal-row">
+          <span class="gal-meta" data-meta>Liberty · 2 sem.</span>
+          <span class="gal-price" data-price>à partir de 120 €</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="gal-item " data-cat="chemisier" data-reveal data-delay="1">
+      <div class="ph">
+        <span class="ph-tag">N° 128</span>
+        <div class="ph-label"><em>Daria</em><br><small>chemisier daria</small></div>
+      </div>
+      <div class="gal-body">
+        <span class="mono">N° 128 · Bureau</span>
+        <h3>Daria</h3>
+        <p data-desc>Chemisier classique, popeline blanche, boutonné nacre. Coupe ajustée.</p>
+        <div class="gal-row">
+          <span class="gal-meta" data-meta>Popeline · 2 sem.</span>
+          <span class="gal-price" data-price>à partir de 95 €</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="gal-item " data-cat="crop" data-reveal data-delay="2">
+      <div class="ph">
+        <span class="ph-tag">N° 123</span>
+        <div class="ph-label"><em>Maille</em><br><small>top maille</small></div>
+      </div>
+      <div class="gal-body">
+        <span class="mono">N° 123 · Jour</span>
+        <h3>Maille</h3>
+        <p data-desc>Top court, maille côtelée, manches longues. Pour superposer.</p>
+        <div class="gal-row">
+          <span class="gal-meta" data-meta>Maille · 2 sem.</span>
+          <span class="gal-price" data-price>à partir de 85 €</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="gal-item gal-wide" data-cat="soiree" data-reveal>
+      <div class="ph has-img">
+        <span class="ph-tag">N° 119</span>
+        <img src="img/robe_bl.jpg" alt="Bustier">
+      </div>
+      <div class="gal-body">
+        <span class="mono">N° 119 · Soirée</span>
+        <h3>Bustier</h3>
+        <p data-desc>Haut bustier structuré, soie noire, baleines invisibles. Pour soirées habillées.</p>
+        <div class="gal-row">
+          <span class="gal-meta" data-meta>Soie · 4 sem.</span>
+          <span class="gal-price" data-price>à partir de 180 €</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="gal-item gal-tall" data-cat="blouse" data-reveal data-delay="1">
+      <div class="ph">
+        <span class="ph-tag">N° 115</span>
+        <div class="ph-label"><em>Volants</em><br><small>blouse volants</small></div>
+      </div>
+      <div class="gal-body">
+        <span class="mono">N° 115 · undefined</span>
+        <h3>Volants</h3>
+        <p data-desc>Blouse à volants, voile de coton ivoire, manches courtes.</p>
+        <div class="gal-row">
+          <span class="gal-meta" data-meta>Voile · 2 sem.</span>
+          <span class="gal-price" data-price>à partir de 110 €</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="gal-item " data-cat="pull" data-reveal data-delay="2">
+      <div class="ph">
+        <span class="ph-tag">N° 111</span>
+        <div class="ph-label"><em>Cachemire</em><br><small>pull cachemire</small></div>
+      </div>
+      <div class="gal-body">
+        <span class="mono">N° 111 · Hiver</span>
+        <h3>Cachemire</h3>
+        <p data-desc>Pull col rond, cachemire écossais beige. Mailles tricotées main.</p>
+        <div class="gal-row">
+          <span class="gal-meta" data-meta>Cachemire · 5 sem.</span>
+          <span class="gal-price" data-price>à partir de 280 €</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="gal-item " data-cat="chemisier" data-reveal>
+      <div class="ph">
+        <span class="ph-tag">N° 107</span>
+        <div class="ph-label"><em>Soie</em><br><small>chemisier soie</small></div>
+      </div>
+      <div class="gal-body">
+        <span class="mono">N° 107 · Soirée</span>
+        <h3>Soie</h3>
+        <p data-desc>Chemisier en soie crêpe verte forêt, col cravate, manches longues.</p>
+        <div class="gal-row">
+          <span class="gal-meta" data-meta>Soie · 3 sem.</span>
+          <span class="gal-price" data-price>à partir de 160 €</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="gal-item gal-tall" data-cat="soiree" data-reveal data-delay="1">
+      <div class="ph has-img">
+        <span class="ph-tag">N° 103</span>
+        <img src="img/haut_2.jpg" alt="Top dos nu">
+      </div>
+      <div class="gal-body">
+        <span class="mono">N° 103 · Soirée</span>
+        <h3>Dos nu</h3>
+        <p data-desc>Top dos nu, soie satinée, attache foulard. Pour les soirs d'été.</p>
+        <div class="gal-row">
+          <span class="gal-meta" data-meta>Soie · 3 sem.</span>
+          <span class="gal-price" data-price>à partir de 140 €</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="gal-item " data-cat="crop" data-reveal data-delay="2">
+      <div class="ph">
+        <span class="ph-tag">N° 099</span>
+        <div class="ph-label"><em>Brodé</em><br><small>top brodé</small></div>
+      </div>
+      <div class="gal-body">
+        <span class="mono">N° 099 · Été</span>
+        <h3>Brodé</h3>
+        <p data-desc>Top court, coton brodé main, motifs marguerites. Mariage d'été.</p>
+        <div class="gal-row">
+          <span class="gal-meta" data-meta>Coton brodé · 4 sem.</span>
+          <span class="gal-price" data-price>à partir de 180 €</span>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- BIG INFO STRIP -->
+<section class="section section-dark info-strip">
+  <div class="info-strip-grid">
+    <div data-reveal>
+      <span class="eyebrow" style="color: var(--sand);">Comment ça marche</span>
+      <h2 style="margin-top: 1.5rem; font-size: clamp(2.2rem, 4vw, 3.4rem);">
+        De l'esquisse<br>à l'<em>autel</em>.
+      </h2>
+    </div>
+    <ol class="info-steps" data-reveal data-delay="1">
+      <li><span class="mono">01</span> Rendez-vous découverte gratuit (60&nbsp;min).</li>
+      <li><span class="mono">02</span> Esquisses, choix matières, devis personnalisé.</li>
+      <li><span class="mono">03</span> Patron coupé main, premier essayage en toile.</li>
+      <li><span class="mono">04</span> Confection, deux essayages, finitions main.</li>
+      <li><span class="mono">05</span> Livraison en housse, 2 semaines avant le jour J.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section big-cta">
+  <div class="big-cta-inner" data-reveal>
+    <h2 class="display-lg">
+      Votre robe<br>vous <em>attend</em>.
+    </h2>
+    <p>Le premier rendez-vous est gratuit. On parle de votre projet, on regarde des matières, on dessine.</p>
+    <div class="big-cta-actions">
+      <a href="contact.html" class="btn">Prendre rendez-vous <span class="btn-arrow">→</span></a>
+      <a href="tarifs.html" class="link-arrow">Voir les tarifs détaillés</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="brand-mark">Mil<span class="amp">&amp;</span>Cent</span>
+      <p>Atelier de couture sur-mesure et cours de couture à Chuisnes (28). Fondé par Edline Milcent en 2013.</p>
+    </div>
+    <div>
+      <h4>Atelier</h4>
+      <ul>
+        <li><a href="about.html">Présentation</a></li>
+        <li><a href="cours.html">Cours de couture</a></li>
+        <li><a href="tarifs.html">Tarifs</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Sur-mesure</h4>
+      <ul>
+        <li><a href="mariage.html">Mariage</a></li>
+        <li><a href="soiree.html">Soirée</a></li>
+        <li><a href="robe.html">Robes</a></li>
+        <li><a href="haut.html">Hauts</a></li>
+        <li><a href="jupe.html">Jupes</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <address>
+        13 rue des Perruches<br>
+        28190 Chuisnes<br><br>
+        +33 6 51 35 46 96<br>
+        miletcent@hotmail.fr
+      </address>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Mil & Cent · Tous droits réservés</span>
+    <span>Atelier · Chuisnes · 28</span>
+  </div>
+</footer>
+
+<!-- ============================================ GALLERY STYLES ============================================ -->
+<style>
+.filter-strip {
+  padding: 0 var(--gutter);
+  max-width: var(--max);
+  margin: 0 auto 3rem;
+  border-bottom: 1px solid var(--line);
+}
+.filter-inner {
+  display: flex;
+  gap: 1.5rem;
+  padding: 1.5rem 0;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.filter-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--mute);
+}
+.filter-btn {
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  letter-spacing: 0.05em;
+  padding: 0.5rem 1rem;
+  border: 1px solid transparent;
+  color: var(--ink-soft);
+  transition: all 0.3s;
+}
+.filter-btn:hover { color: var(--ink); border-color: var(--line-strong); }
+.filter-btn.active { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+
+.gallery { padding-top: 0; }
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem 2rem;
+}
+.gal-item {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  cursor: pointer;
+  transition: transform 0.5s cubic-bezier(0.2, 0, 0.2, 1);
+}
+.gal-item:hover { transform: translateY(-6px); }
+.gal-item.hidden { display: none; }
+.gal-item .ph { aspect-ratio: 3 / 4; }
+.gal-item.gal-tall { grid-row: span 1; }
+.gal-item.gal-tall .ph { aspect-ratio: 3 / 5; }
+.gal-item.gal-wide { grid-column: span 2; }
+.gal-item.gal-wide .ph { aspect-ratio: 16 / 11; }
+
+.gal-body { display: flex; flex-direction: column; gap: 0.6rem; }
+.gal-body .mono {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--mute);
+}
+.gal-body h3 {
+  font-size: clamp(1.4rem, 2vw, 1.8rem);
+  line-height: 1.05;
+}
+.gal-body h3 em { font-style: italic; color: var(--walnut); }
+.gal-body p {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+.gal-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-top: 0.8rem;
+  margin-top: 0.4rem;
+  border-top: 1px solid var(--line);
+  gap: 1rem;
+}
+.gal-meta {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--ink-soft);
+}
+.gal-price {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* INFO STRIP */
+.info-strip { padding: 6rem var(--gutter); }
+.info-strip-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 5rem;
+  align-items: start;
+}
+.info-steps {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+.info-steps li {
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  gap: 1.5rem;
+  padding: 1.4rem 0;
+  border-top: 1px solid rgba(244,237,228,0.15);
+  font-family: var(--display);
+  font-size: clamp(1.15rem, 1.8vw, 1.4rem);
+  line-height: 1.4;
+  color: rgba(244,237,228,0.92);
+}
+.info-steps li:last-child { border-bottom: 1px solid rgba(244,237,228,0.15); }
+.info-steps .mono {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  color: var(--sand);
+  padding-top: 0.4rem;
+}
+
+/* BIG CTA */
+.big-cta { text-align: center; padding: 8rem var(--gutter); }
+.big-cta-inner {
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  align-items: center;
+}
+.big-cta-inner h2 em { font-style: italic; color: var(--walnut); }
+.big-cta-inner p {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--ink-soft);
+  max-width: 48ch;
+}
+.big-cta-actions {
+  display: flex;
+  gap: 2rem;
+  margin-top: 1.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+@media (max-width: 900px) {
+  .gallery-grid { grid-template-columns: 1fr 1fr; gap: 2rem 1.2rem; }
+  .gal-item.gal-wide { grid-column: span 2; }
+  .info-strip-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+}
+@media (max-width: 600px) {
+  .gallery-grid { grid-template-columns: 1fr; }
+  .gal-item.gal-wide { grid-column: span 1; }
+}
+</style>
+
+<script src="shared.js"></script>
+<script>
+// Filter
+const filterBtns = document.querySelectorAll('.filter-btn');
+const galItems = document.querySelectorAll('.gal-item');
+filterBtns.forEach(b => b.addEventListener('click', () => {
+  filterBtns.forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  const f = b.dataset.filter;
+  galItems.forEach(it => {
+    it.classList.toggle('hidden', f !== 'all' && it.dataset.cat !== f);
+  });
+}));
+
+// Cinema view
+galItems.forEach((item, i) => {
+  item.addEventListener('click', () => {
+    const visible = [...galItems].filter(x => !x.classList.contains('hidden'));
+    const idx = visible.indexOf(item);
+    window.openCinema(visible, idx);
+  });
+});
+</script>
+
+</body>
+</html>
